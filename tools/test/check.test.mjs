@@ -216,3 +216,14 @@ test("a rename's old path counts, and a cut-off file list is refused", () => {
   const many = Array.from({ length: 3000 }, (_, k) => `integrations/a/f${k}.md`);
   assert.ok(checkChangedPaths(many).problems.some((x) => x.includes("3000 or more files")));
 });
+
+test("member names must be canonical; case-only and dot-segment twins are refused", () => {
+  const dot = tgz([...Object.entries(GOOD_PKG), ["package/./dist/server.js", "// shadow\n"]]);
+  assert.ok(checkPackage(dot, "dist/server.js").some((x) => x.includes("non-canonical form")));
+  const slash = tgz([...Object.entries(GOOD_PKG), ["package//dist/server.js", "// shadow\n"]]);
+  assert.ok(checkPackage(slash, "dist/server.js").some((x) => x.includes("non-canonical form")));
+  const cased = tgz([...Object.entries(GOOD_PKG), ["package/dist/Server.js", "// shadow\n"]]);
+  assert.ok(checkPackage(cased, "dist/server.js").some((x) => x.includes("twice (ignoring case)")));
+  const withDir = tgz([["package/", { type: "5", data: "" }], ...Object.entries(GOOD_PKG)]);
+  assert.deepEqual(checkPackage(withDir, "dist/server.js"), []);
+});

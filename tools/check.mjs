@@ -127,6 +127,14 @@ export function checkPackage(tgz, bin) {
   // writes) and repeated names are refused, so what is checked here is what the editor unpacks.
   const seen = new Set();
   for (const m of members) {
+    // A name must already be canonical (no "", "." or ".." segments, no backslash, NFC); duplicates are compared the way
+    // a case-insensitive disk sees them, so "dist/Server.js" and "dist//server.js" cannot shadow "dist/server.js".
+    const bare = m.type === "5" ? m.name.replace(/\/$/, "") : m.name;
+    const parts = bare.split("/");
+    if (bare.includes("\\") || parts.some((x) => x === "" || x === ".") || bare !== bare.normalize("NFC")) {
+      problems.push(`the package names a member in a non-canonical form: ${JSON.stringify(m.name)}`);
+    }
+    const key = bare.normalize("NFC").toLowerCase();
     if (!["0", "\0", "5"].includes(m.type)) {
       problems.push(
         m.type === "1" || m.type === "2"
@@ -135,8 +143,8 @@ export function checkPackage(tgz, bin) {
       );
     }
     if (m.name.split("/").includes("..") || m.name.startsWith("/")) problems.push(`a member escapes the folder: ${m.name}`);
-    if (seen.has(m.name)) problems.push(`the package names ${m.name} twice`);
-    seen.add(m.name);
+    if (seen.has(key)) problems.push(`the package names ${m.name} twice (ignoring case)`);
+    seen.add(key);
   }
   return problems;
 }
