@@ -71,3 +71,5 @@ export function buildIndex(root = ROOT) {
 }
 
 export const indexText = (index) => JSON.stringify(index, null, 2) + "\n";
+
+// test

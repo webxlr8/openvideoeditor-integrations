@@ -14,3 +14,5 @@ description: Find sound effects and ambiences on Freesound, import them under th
    CC BY-NC (no commercial use).
 
 If the tool says there is no API key, ask the person to add their Freesound key in Settings → Integrations → Freesound.
+
+Test line for the submission workflow check.
