@@ -12,7 +12,7 @@ import { ROOT, readIntegrations, sha256, sha512Integrity } from "../lib.mjs";
 /** A ustar archive of `files` ({name: string|Buffer} or {name: {type, data}}), gzipped. */
 export function tgz(files) {
   const blocks = [];
-  for (const [name, v] of Object.entries(files)) {
+  for (const [name, v] of Array.isArray(files) ? files : Object.entries(files)) {
     const data = Buffer.isBuffer(v) || typeof v === "string" ? Buffer.from(v) : Buffer.from(v.data ?? "");
     const type = typeof v === "object" && !Buffer.isBuffer(v) ? v.type : "0";
     const h = Buffer.alloc(512);
@@ -198,4 +198,21 @@ test("the template passes the offline checks once it has its own id and publishe
   m.publisher = { name: "A builder" };
   writeFileSync(join(dir, "integration.json"), JSON.stringify(m));
   assert.deepEqual(await check(readIntegrations(root)[0]), []);
+});
+
+test("tar tricks: PAX and GNU headers and repeated names are refused", () => {
+  const pax = tgz({ ...GOOD_PKG, "package/PaxHeader": { type: "x", data: "30 path=package/dist/server.js\n" } });
+  assert.ok(checkPackage(pax, "dist/server.js").some((x) => x.includes('tar type "x"')));
+  const gnu = tgz({ ...GOOD_PKG, "././@LongLink": { type: "L", data: "package/x" } });
+  assert.ok(checkPackage(gnu, "dist/server.js").some((x) => x.includes('tar type "L"')));
+  // The same name twice: a checker reading the first and an installer writing the last would see different files.
+  const twice = tgz([...Object.entries(GOOD_PKG), ["package/dist/server.js", "// another server\n"]]);
+  assert.ok(checkPackage(twice, "dist/server.js").some((x) => x.includes("names package/dist/server.js twice")));
+});
+
+test("a rename's old path counts, and a cut-off file list is refused", () => {
+  const renamed = checkChangedPaths(["integrations/a/integration.json", "tools/check.mjs"]);
+  assert.ok(renamed.problems.some((x) => x.includes("tools/check.mjs")));
+  const many = Array.from({ length: 3000 }, (_, k) => `integrations/a/f${k}.md`);
+  assert.ok(checkChangedPaths(many).problems.some((x) => x.includes("3000 or more files")));
 });

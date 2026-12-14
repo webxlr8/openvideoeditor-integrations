@@ -29,10 +29,10 @@ jobs:
       - name: install the checker's tools
         working-directory: base
         run: npm ci --ignore-scripts
-      - name: changed files
+      - name: changed files (a rename lists both its old and new path)
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" --paginate --jq '.[].filename' > changed.txt
+        run: gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" --paginate --jq '.[] | .filename, (.previous_filename // empty)' > changed.txt
       - name: checks
         run: node base/tools/check.mjs --root head --changed changed.txt
       - name: index and catalogue match a fresh build

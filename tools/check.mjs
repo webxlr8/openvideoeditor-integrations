@@ -123,9 +123,20 @@ export function checkPackage(tgz, bin) {
   if (!members.some((m) => m.name === `package/${bin}` && (m.type === "0" || m.type === "\0"))) {
     problems.push(`the package has no regular file package/${bin} (the manifest's "bin")`);
   }
+  // Only plain files and folders, each named once: links, PAX or GNU headers (which could rename what an installer
+  // writes) and repeated names are refused, so what is checked here is what the editor unpacks.
+  const seen = new Set();
   for (const m of members) {
-    if (m.type === "1" || m.type === "2") problems.push(`the package holds a link: ${m.name}`);
+    if (!["0", "\0", "5"].includes(m.type)) {
+      problems.push(
+        m.type === "1" || m.type === "2"
+          ? `the package holds a link: ${m.name}`
+          : `the package holds an entry of tar type "${m.type}" (${m.name}): only plain files and folders`,
+      );
+    }
     if (m.name.split("/").includes("..") || m.name.startsWith("/")) problems.push(`a member escapes the folder: ${m.name}`);
+    if (seen.has(m.name)) problems.push(`the package names ${m.name} twice`);
+    seen.add(m.name);
   }
   return problems;
 }
@@ -223,9 +234,15 @@ export async function checkIntegration(i, opts = {}) {
 }
 
 /** A pull request changes one integration's folder, plus the regenerated index and catalogue. */
+/** GitHub lists at most this many files of a pull request; a list that long may be cut, so it is refused. */
+export const CHANGED_FILES_LIMIT = 3000;
+
 export function checkChangedPaths(paths) {
   const ids = new Set();
   const other = [];
+  if (paths.filter((x) => x.trim()).length >= CHANGED_FILES_LIMIT) {
+    return { ids: [], problems: [`the pull request changes ${CHANGED_FILES_LIMIT} or more files: one integration at a time`] };
+  }
   for (const path of paths.map((x) => x.trim()).filter(Boolean)) {
     const m = /^integrations\/([^/]+)\//.exec(path);
     if (m) ids.add(m[1]);
