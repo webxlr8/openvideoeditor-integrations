@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/integration.v1.json",
+  "id": "example-color-card",
+  "name": "Example: colour cards",
+  "version": "1.0.0",
+  "description": "The template integration: makes solid-colour cards (backgrounds, title backings) for the timeline.",
+  "publisher": {
+    "name": "OpenVideoEditor",
+    "url": "https://github.com/webxlr8"
+  },
+  "licence": "MIT",
+  "homepage": "https://github.com/webxlr8/openvideoeditor-integrations/tree/main/template",
+  "skills": [
+    "skills/color-cards/SKILL.md"
+  ],
+  "server": {
+    "node": {
+      "package": "ove-example-color-card",
+      "version": "1.0.0",
+      "tarball": "https://github.com/webxlr8/openvideoeditor-integrations/releases/download/example-color-card-v1.0.0/ove-example-color-card-1.0.0.tgz",
+      "integrity": "sha512-Hmd/twaCkKKa23bnQuyL3BzDr3ffSWssGjrHH1Z+hqiw9bgnr26aJIbbqWijwSlFD8VIhGs72lF/22qjTeY2EQ==",
+      "bin": "dist/server.js"
+    },
+    "tools": [
+      "make_color_card"
+    ]
+  },
+  "permissions": {
+    "network": [],
+    "files": "own"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "example-color-card": {
+    "manifestSha256": "9fa6c7ab0cc21bf2d0c4e2e6a6d936259979388f54ed0b789d561c84cddff804",
+    "skills": {
+      "integrations/example-color-card/skills/color-cards/SKILL.md": "a445408b9c4df3aa2940eca4a4a263dd8184b518f5abdefe5cada82d915d9cff"
+    },
+    "reviewedBy": "azharudh33n",
+    "date": "2026-12-14"
+  },
+  "freesound": {
+    "manifestSha256": "20b0bcebfbf920f89757d753e0b277753b5974a83ef26ac51411e7d22f6cf29a",
+    "skills": {
+      "integrations/freesound/skills/sound-effects/SKILL.md": "0233c6bea2cc956c85b0482c8a7291e651aad625ad3401d15a7fed35ef81649a"
+    },
+    "reviewedBy": "azharudh33n",
+    "date": "2026-12-14"
+  },
+  "starter-skills": {
+    "manifestSha256": "4e2a9a0c9d80e5545379111594648c03ec89ca4fa91512b11aaf7ff0ccf1ee18",
+    "skills": {
+      "integrations/starter-skills/skills/caption-styling/SKILL.md": "554ccf8a5736dd20d5f5e514ee5d3847d2ab2cb007efd6bb522d8ef8ec3d6202",
+      "integrations/starter-skills/skills/colour-matching/SKILL.md": "0121b657154420eff0bab40794b652e2b03b2b55d2af9a04b6c45c7389c8a9a3",
+      "integrations/starter-skills/skills/interview-cutting/SKILL.md": "836a204c46dc17d3b45f8e9cc7ad1f3e33207e76560303c907fb0b8802082695"
+    },
+    "reviewedBy": "azharudh33n",
+    "date": "2026-12-14"
+  },
+  "wikimedia-commons": {
+    "manifestSha256": "f4116fb71d8570027bcae9dca845a25834d80286bfc2f351076a07a0c3aaf576",
+    "skills": {
+      "integrations/wikimedia-commons/skills/openly-licensed-media/SKILL.md": "263841a4750c10c2b7917762fa5e35f930fb92b163f2d710891dc6608f754181"
+    },
+    "reviewedBy": "azharudh33n",
+    "date": "2026-12-14"
+  }
+}

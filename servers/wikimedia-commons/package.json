@@ -1,0 +1,8 @@
+{
+  "name": "ove-wikimedia-commons",
+  "version": "1.0.0",
+  "description": "OpenVideoEditor integration: search Wikimedia Commons for openly licensed images, video and sound, and download them for the editor.",
+  "license": "MIT",
+  "bin": { "ove-wikimedia-commons": "dist/server.js" },
+  "files": ["dist"]
+}

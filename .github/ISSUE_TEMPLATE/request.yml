@@ -1,0 +1,12 @@
+name: Request an integration
+description: A service you would like to use from the editor.
+labels: ["request"]
+body:
+  - type: input
+    id: service
+    attributes: { label: Service, description: "Name and website." }
+    validations: { required: true }
+  - type: textarea
+    id: use
+    attributes: { label: What would you do with it in the editor?, description: "For example: find music that fits a cut and add it to the timeline." }
+    validations: { required: true }

@@ -1,0 +1,25 @@
+# Changes to the registry's own tools, schemas and workflows (maintainers; CODEOWNERS requires their review).
+name: tools
+on:
+  pull_request:
+    paths: ["tools/**", "schema/**", ".github/**", "package.json", "package-lock.json"]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: every integration passes (with downloads)
+        run: node tools/check.mjs
+      - name: index and catalogue match a fresh build
+        run: node tools/build-index.mjs --check

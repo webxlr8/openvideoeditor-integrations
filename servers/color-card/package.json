@@ -1,0 +1,8 @@
+{
+  "name": "ove-example-color-card",
+  "version": "1.0.0",
+  "description": "Example OpenVideoEditor integration: makes a solid-colour card image in the integration's output folder.",
+  "license": "MIT",
+  "bin": { "ove-example-color-card": "dist/server.js" },
+  "files": ["dist"]
+}

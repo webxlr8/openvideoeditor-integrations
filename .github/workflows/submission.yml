@@ -1,0 +1,39 @@
+# A submission: the base branch's checker runs on the pull request's integration folder. The pull request's own tools
+# and workflows never run here, and the token can only read.
+name: submission
+on:
+  pull_request:
+    paths: ["integrations/**", "index/**", "README.md"]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checker (base branch)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - name: submission (pull request)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: install the checker's tools
+        working-directory: base
+        run: npm ci --ignore-scripts
+      - name: changed files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" --paginate --jq '.[].filename' > changed.txt
+      - name: checks
+        run: node base/tools/check.mjs --root head --changed changed.txt
+      - name: index and catalogue match a fresh build
+        run: node base/tools/build-index.mjs --root head --check

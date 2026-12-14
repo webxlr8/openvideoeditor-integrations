@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/webxlr8/openvideoeditor-integrations/schema/index.v1.json",
+  "title": "OpenVideoEditor integration index, format 1 (built by tools/build-index.mjs; never edited by hand)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "integrations", "revoked"],
+  "properties": {
+    "format": { "const": 1 },
+    "integrations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["manifest", "manifestPath", "manifestSha256", "skills", "reviewed"],
+        "properties": {
+          "manifest": { "type": "object" },
+          "manifestPath": { "type": "string" },
+          "manifestSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "sha256"],
+              "properties": { "path": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" } }
+            }
+          },
+          "reviewed": { "type": "boolean" }
+        }
+      }
+    },
+    "revoked": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "reason"],
+        "properties": { "id": { "type": "string" }, "reason": { "type": "string" } }
+      }
+    }
+  }
+}

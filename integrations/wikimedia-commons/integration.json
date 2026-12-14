@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/integration.v1.json",
+  "id": "wikimedia-commons",
+  "name": "Wikimedia Commons",
+  "version": "1.0.0",
+  "description": "Search Wikimedia Commons for openly licensed images, video and sound, and bring them in with attribution.",
+  "publisher": {
+    "name": "OpenVideoEditor",
+    "url": "https://github.com/webxlr8"
+  },
+  "licence": "MIT",
+  "homepage": "https://github.com/webxlr8/openvideoeditor-integrations/tree/main/servers/wikimedia-commons",
+  "skills": [
+    "skills/openly-licensed-media/SKILL.md"
+  ],
+  "server": {
+    "node": {
+      "package": "ove-wikimedia-commons",
+      "version": "1.0.0",
+      "tarball": "https://github.com/webxlr8/openvideoeditor-integrations/releases/download/wikimedia-commons-v1.0.0/ove-wikimedia-commons-1.0.0.tgz",
+      "integrity": "sha512-shrMwkPXXFlhTgz4zE8v8KGIhuptkxN4S1c2IvNLj2BMS2TubrhIzYwRbz0olpbVhYq1T3HhpWi//YFuuaZvGA==",
+      "bin": "dist/server.js"
+    },
+    "tools": [
+      "search_media",
+      "download_media"
+    ]
+  },
+  "permissions": {
+    "network": [
+      "commons.wikimedia.org",
+      "upload.wikimedia.org"
+    ],
+    "files": "own"
+  }
+}

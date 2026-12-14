@@ -1,0 +1,12 @@
+{
+  "name": "openvideoeditor-integration-servers",
+  "private": true,
+  "description": "Build tools for the tool servers kept in this registry (bundled into one file each; no runtime dependencies).",
+  "license": "MIT",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "esbuild": "0.28.2",
+    "zod": "4.6.7"
+  }
+}

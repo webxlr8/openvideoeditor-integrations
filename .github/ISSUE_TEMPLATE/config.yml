@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a harmful integration privately
+    url: https://github.com/webxlr8/openvideoeditor-integrations/security/advisories/new
+    about: For anything sensitive (an integration sending data away, a leaked key).
+  - name: A problem with the app itself
+    url: https://github.com/webxlr8/openvideoeditor/issues
+    about: OpenVideoEditor's own issues.

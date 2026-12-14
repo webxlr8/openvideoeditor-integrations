@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schema/integration.v1.json",
+  "id": "freesound",
+  "name": "Freesound",
+  "version": "1.0.0",
+  "description": "Search Freesound for sound effects and ambiences and bring their previews in, credited.",
+  "publisher": {
+    "name": "OpenVideoEditor",
+    "url": "https://github.com/webxlr8"
+  },
+  "licence": "MIT",
+  "homepage": "https://github.com/webxlr8/openvideoeditor-integrations/tree/main/servers/freesound",
+  "skills": [
+    "skills/sound-effects/SKILL.md"
+  ],
+  "server": {
+    "node": {
+      "package": "ove-freesound",
+      "version": "1.0.0",
+      "tarball": "https://github.com/webxlr8/openvideoeditor-integrations/releases/download/freesound-v1.0.0/ove-freesound-1.0.0.tgz",
+      "integrity": "sha512-h3ygG7/brbNQpVDdSpnUSyOfsQP2nypcsr2fwbnb4rYn+36sTX1G71h8hzMv5O2KKoLT0Om4d4RUbOdeF+Svig==",
+      "bin": "dist/server.js"
+    },
+    "tools": [
+      "search_sounds",
+      "download_sound"
+    ]
+  },
+  "permissions": {
+    "network": [
+      "freesound.org",
+      "cdn.freesound.org"
+    ],
+    "files": "own"
+  },
+  "secrets": [
+    {
+      "env": "FREESOUND_API_KEY",
+      "label": "Freesound API key",
+      "url": "https://freesound.org/apiv2/apply/"
+    }
+  ]
+}

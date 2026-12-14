@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "integrations": [
+    {
+      "manifest": {
+        "$schema": "../../schema/integration.v1.json",
+        "id": "example-color-card",
+        "name": "Example: colour cards",
+        "version": "1.0.0",
+        "description": "The template integration: makes solid-colour cards (backgrounds, title backings) for the timeline.",
+        "publisher": {
+          "name": "OpenVideoEditor",
+          "url": "https://github.com/webxlr8"
+        },
+        "licence": "MIT",
+        "homepage": "https://github.com/webxlr8/openvideoeditor-integrations/tree/main/template",
+        "skills": [
+          "skills/color-cards/SKILL.md"
+        ],
+        "server": {
+          "node": {
+            "package": "ove-example-color-card",
+            "version": "1.0.0",
+            "tarball": "https://github.com/webxlr8/openvideoeditor-integrations/releases/download/example-color-card-v1.0.0/ove-example-color-card-1.0.0.tgz",
+            "integrity": "sha512-Hmd/twaCkKKa23bnQuyL3BzDr3ffSWssGjrHH1Z+hqiw9bgnr26aJIbbqWijwSlFD8VIhGs72lF/22qjTeY2EQ==",
+            "bin": "dist/server.js"
+          },
+          "tools": [
+            "make_color_card"
+          ]
+        },
+        "permissions": {
+          "network": [],
+          "files": "own"
+        }
+      },
+      "manifestPath": "integrations/example-color-card/integration.json",
+      "manifestSha256": "9fa6c7ab0cc21bf2d0c4e2e6a6d936259979388f54ed0b789d561c84cddff804",
+      "skills": [
+        {
+          "path": "integrations/example-color-card/skills/color-cards/SKILL.md",
+          "sha256": "a445408b9c4df3aa2940eca4a4a263dd8184b518f5abdefe5cada82d915d9cff"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "manifest": {
+        "$schema": "../../schema/integration.v1.json",
+        "id": "freesound",
+        "name": "Freesound",
+        "version": "1.0.0",
+        "description": "Search Freesound for sound effects and ambiences and bring their previews in, credited.",
+        "publisher": {
+          "name": "OpenVideoEditor",
+          "url": "https://github.com/webxlr8"
+        },
+        "licence": "MIT",
+        "homepage": "https://github.com/webxlr8/openvideoeditor-integrations/tree/main/servers/freesound",
+        "skills": [
+          "skills/sound-effects/SKILL.md"
+        ],
+        "server": {
+          "node": {
+            "package": "ove-freesound",
+            "version": "1.0.0",
+            "tarball": "https://github.com/webxlr8/openvideoeditor-integrations/releases/download/freesound-v1.0.0/ove-freesound-1.0.0.tgz",
+            "integrity": "sha512-h3ygG7/brbNQpVDdSpnUSyOfsQP2nypcsr2fwbnb4rYn+36sTX1G71h8hzMv5O2KKoLT0Om4d4RUbOdeF+Svig==",
+            "bin": "dist/server.js"
+          },
+          "tools": [
+            "search_sounds",
+            "download_sound"
+          ]
+        },
+        "permissions": {
+          "network": [
+            "freesound.org",
+            "cdn.freesound.org"
+          ],
+          "files": "own"
+        },
+        "secrets": [
+          {
+            "env": "FREESOUND_API_KEY",
+            "label": "Freesound API key",
+            "url": "https://freesound.org/apiv2/apply/"
+          }
+        ]
+      },
+      "manifestPath": "integrations/freesound/integration.json",
+      "manifestSha256": "20b0bcebfbf920f89757d753e0b277753b5974a83ef26ac51411e7d22f6cf29a",
+      "skills": [
+        {
+          "path": "integrations/freesound/skills/sound-effects/SKILL.md",
+          "sha256": "0233c6bea2cc956c85b0482c8a7291e651aad625ad3401d15a7fed35ef81649a"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "manifest": {
+        "$schema": "../../schema/integration.v1.json",
+        "id": "starter-skills",
+        "name": "Starter skills",
+        "version": "1.0.0",
+        "description": "Three playbooks for agents: caption styling, colour matching and interview cutting.",
+        "publisher": {
+          "name": "OpenVideoEditor",
+          "url": "https://github.com/webxlr8"
+        },
+        "licence": "Apache-2.0",
+        "homepage": "https://github.com/webxlr8/openvideoeditor-integrations/tree/main/integrations/starter-skills",
+        "skills": [
+          "skills/caption-styling/SKILL.md",
+          "skills/colour-matching/SKILL.md",
+          "skills/interview-cutting/SKILL.md"
+        ]
+      },
+      "manifestPath": "integrations/starter-skills/integration.json",
+      "manifestSha256": "4e2a9a0c9d80e5545379111594648c03ec89ca4fa91512b11aaf7ff0ccf1ee18",
+      "skills": [
+        {
+          "path": "integrations/starter-skills/skills/caption-styling/SKILL.md",
+          "sha256": "554ccf8a5736dd20d5f5e514ee5d3847d2ab2cb007efd6bb522d8ef8ec3d6202"
+        },
+        {
+          "path": "integrations/starter-skills/skills/colour-matching/SKILL.md",
+          "sha256": "0121b657154420eff0bab40794b652e2b03b2b55d2af9a04b6c45c7389c8a9a3"
+        },
+        {
+          "path": "integrations/starter-skills/skills/interview-cutting/SKILL.md",
+          "sha256": "836a204c46dc17d3b45f8e9cc7ad1f3e33207e76560303c907fb0b8802082695"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "manifest": {
+        "$schema": "../../schema/integration.v1.json",
+        "id": "wikimedia-commons",
+        "name": "Wikimedia Commons",
+        "version": "1.0.0",
+        "description": "Search Wikimedia Commons for openly licensed images, video and sound, and bring them in with attribution.",
+        "publisher": {
+          "name": "OpenVideoEditor",
+          "url": "https://github.com/webxlr8"
+        },
+        "licence": "MIT",
+        "homepage": "https://github.com/webxlr8/openvideoeditor-integrations/tree/main/servers/wikimedia-commons",
+        "skills": [
+          "skills/openly-licensed-media/SKILL.md"
+        ],
+        "server": {
+          "node": {
+            "package": "ove-wikimedia-commons",
+            "version": "1.0.0",
+            "tarball": "https://github.com/webxlr8/openvideoeditor-integrations/releases/download/wikimedia-commons-v1.0.0/ove-wikimedia-commons-1.0.0.tgz",
+            "integrity": "sha512-shrMwkPXXFlhTgz4zE8v8KGIhuptkxN4S1c2IvNLj2BMS2TubrhIzYwRbz0olpbVhYq1T3HhpWi//YFuuaZvGA==",
+            "bin": "dist/server.js"
+          },
+          "tools": [
+            "search_media",
+            "download_media"
+          ]
+        },
+        "permissions": {
+          "network": [
+            "commons.wikimedia.org",
+            "upload.wikimedia.org"
+          ],
+          "files": "own"
+        }
+      },
+      "manifestPath": "integrations/wikimedia-commons/integration.json",
+      "manifestSha256": "f4116fb71d8570027bcae9dca845a25834d80286bfc2f351076a07a0c3aaf576",
+      "skills": [
+        {
+          "path": "integrations/wikimedia-commons/skills/openly-licensed-media/SKILL.md",
+          "sha256": "263841a4750c10c2b7917762fa5e35f930fb92b163f2d710891dc6608f754181"
+        }
+      ],
+      "reviewed": true
+    }
+  ],
+  "revoked": []
+}

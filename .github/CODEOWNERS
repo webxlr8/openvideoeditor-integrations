@@ -1,0 +1,8 @@
+# Maintainers review every change. Tools, schemas, workflows, the reviewed and revoked lists and this file need a
+# maintainer's approval; a submission's folder needs one too.
+*                   @azharudh33n
+/.github/           @azharudh33n
+/tools/             @azharudh33n
+/schema/            @azharudh33n
+/reviewed.json      @azharudh33n
+/revoked.json       @azharudh33n

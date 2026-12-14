@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/webxlr8/openvideoeditor-integrations/schema/integration.v1.json",
+  "title": "OpenVideoEditor integration manifest, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "version",
+    "description",
+    "publisher",
+    "licence",
+    "homepage"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "minLength": 2,
+      "maxLength": 64
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200
+    },
+    "publisher": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "url": {
+          "$ref": "#/$defs/https"
+        }
+      }
+    },
+    "licence": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 40
+    },
+    "homepage": {
+      "$ref": "#/$defs/https"
+    },
+    "skills": {
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/path"
+      }
+    },
+    "server": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tools"
+      ],
+      "properties": {
+        "node": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "package",
+            "version",
+            "tarball",
+            "integrity",
+            "bin"
+          ],
+          "properties": {
+            "package": {
+              "type": "string",
+              "pattern": "^(@[a-z0-9-~][a-z0-9-._~]*/)?[a-z0-9-~][a-z0-9-._~]*$"
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$"
+            },
+            "tarball": {
+              "$ref": "#/$defs/https"
+            },
+            "integrity": {
+              "type": "string",
+              "pattern": "^sha512-[A-Za-z0-9+/]{86}==$"
+            },
+            "bin": {
+              "$ref": "#/$defs/path"
+            }
+          }
+        },
+        "download": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "macos-arm64": {
+              "$ref": "#/$defs/download"
+            },
+            "windows-x64": {
+              "$ref": "#/$defs/download"
+            }
+          }
+        },
+        "tools": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,63}$"
+          }
+        },
+        "asksAlways": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,63}$"
+          },
+          "description": "Tools that upload, publish or spend: the app asks the person on every call."
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "node"
+          ]
+        },
+        {
+          "required": [
+            "download"
+          ]
+        }
+      ]
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "network",
+        "files"
+      ],
+      "properties": {
+        "network": {
+          "type": "array",
+          "maxItems": 20,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(\\*\\.)?[a-z0-9-]+(\\.[a-z0-9-]+)+$"
+          }
+        },
+        "files": {
+          "enum": [
+            "none",
+            "own",
+            "any"
+          ]
+        }
+      }
+    },
+    "secrets": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "env",
+          "label",
+          "url"
+        ],
+        "properties": {
+          "env": {
+            "type": "string",
+            "pattern": "^(?!NODE_|DYLD_|LD_|OVE_|PATH$)[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60
+          },
+          "url": {
+            "$ref": "#/$defs/https"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "https": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$",
+      "maxLength": 500
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\)[A-Za-z0-9._/-]+$",
+      "maxLength": 200
+    },
+    "download": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "sha256",
+        "bin"
+      ],
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/https"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bin": {
+          "$ref": "#/$defs/path"
+        },
+        "macosTeamId": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{10}$",
+          "description": "macOS only: the Apple team that signed the executable."
+        }
+      }
+    }
+  }
+}

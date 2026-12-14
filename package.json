@@ -1,0 +1,16 @@
+{
+  "name": "openvideoeditor-integrations-tools",
+  "private": true,
+  "type": "module",
+  "description": "Checks and index builder for the OpenVideoEditor integration registry.",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "build-index": "node tools/build-index.mjs",
+    "test": "node --test tools/test/"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1"
+  }
+}

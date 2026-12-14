@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/integration.v1.json",
+  "id": "your-integration-id",
+  "name": "Your integration",
+  "version": "1.0.0",
+  "description": "One line on what it lets the editor do.",
+  "publisher": {
+    "name": "Your name",
+    "url": "https://example.com"
+  },
+  "licence": "MIT",
+  "homepage": "https://github.com/you/your-integration",
+  "skills": [
+    "skills/color-cards/SKILL.md"
+  ],
+  "server": {
+    "node": {
+      "package": "your-package",
+      "version": "1.0.0",
+      "tarball": "https://github.com/you/your-integration/releases/download/v1.0.0/your-package-1.0.0.tgz",
+      "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+      "bin": "dist/server.js"
+    },
+    "tools": [
+      "make_color_card"
+    ]
+  },
+  "permissions": {
+    "network": [],
+    "files": "own"
+  }
+}

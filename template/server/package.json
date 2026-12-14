@@ -1,0 +1,17 @@
+{
+  "name": "your-package",
+  "version": "1.0.0",
+  "description": "An OpenVideoEditor integration's tool server (bundled into one file; no runtime dependencies).",
+  "license": "MIT",
+  "bin": { "your-package": "dist/server.js" },
+  "files": ["dist"],
+  "scripts": {
+    "build": "esbuild src/server.ts --bundle --platform=node --format=cjs --target=node20 --legal-comments=linked --outfile=dist/server.js",
+    "pack": "npm run build && npm pack"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "esbuild": "0.28.2",
+    "zod": "4.6.7"
+  }
+}

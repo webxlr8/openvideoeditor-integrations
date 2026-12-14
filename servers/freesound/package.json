@@ -1,0 +1,8 @@
+{
+  "name": "ove-freesound",
+  "version": "1.0.0",
+  "description": "OpenVideoEditor integration: search Freesound for sound effects and download their high-quality previews for the editor.",
+  "license": "MIT",
+  "bin": { "ove-freesound": "dist/server.js" },
+  "files": ["dist"]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schema/integration.v1.json",
+  "id": "starter-skills",
+  "name": "Starter skills",
+  "version": "1.0.0",
+  "description": "Three playbooks for agents: caption styling, colour matching and interview cutting.",
+  "publisher": {
+    "name": "OpenVideoEditor",
+    "url": "https://github.com/webxlr8"
+  },
+  "licence": "Apache-2.0",
+  "homepage": "https://github.com/webxlr8/openvideoeditor-integrations/tree/main/integrations/starter-skills",
+  "skills": [
+    "skills/caption-styling/SKILL.md",
+    "skills/colour-matching/SKILL.md",
+    "skills/interview-cutting/SKILL.md"
+  ]
+}

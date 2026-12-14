@@ -1,0 +1,12 @@
+name: Report an integration
+description: An integration that misbehaves (not sensitive; use the private report for that).
+labels: ["report"]
+body:
+  - type: input
+    id: integration
+    attributes: { label: Integration id and version, placeholder: "music-library 1.2.0" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "What you saw and how to reproduce it. Do not include your own keys or private files." }
+    validations: { required: true }

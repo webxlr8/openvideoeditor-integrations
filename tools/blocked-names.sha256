@@ -1,0 +1,3 @@
+# SHA-256 (hex) of lowercase words that must not appear in a submission: the names of the product whose behaviour the
+# editor's specification describes (the app repository's hard rule). Only hashes are kept here, so the names are never
+# written in this repository. Add a line with: printf '%s' 'word' | shasum -a 256
