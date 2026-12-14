@@ -8,7 +8,7 @@
   "scripts": {
     "check": "node tools/check.mjs",
     "build-index": "node tools/build-index.mjs",
-    "test": "node --test tools/test/"
+    "test": "node --test tools/test/*.test.mjs"
   },
   "devDependencies": {
     "ajv": "8.17.1"
