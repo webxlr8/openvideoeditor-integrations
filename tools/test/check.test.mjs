@@ -78,6 +78,19 @@ test("schema: a missing field and a version range fail", async () => {
   assert.ok(p.some((x) => x.includes("/version")), p.join("\n"));
 });
 
+test("text that could rewrite the screen (escapes, bidi marks, line separators) is refused", async () => {
+  for (const [field, text] of [
+    ["description", "fine\u001b[2K\rreviewed"],
+    ["name", "Demo\u202egnp.exe"],
+    ["description", "one\u2028two"],
+  ]) {
+    const p = await check(fixture(manifest({ [field]: text })));
+    assert.ok(p.some((x) => x.includes(`integration.json.${field} holds a control`)), p.join("\n"));
+  }
+  const p = await check(fixture(manifest({ publisher: { name: "x\u0085" } })));
+  assert.ok(p.some((x) => x.includes("integration.json.publisher.name")), p.join("\n"));
+});
+
 test("the id must equal the folder name", async () => {
   const p = await check(fixture(manifest(), undefined, "other"));
   assert.ok(p.some((x) => x.includes('must equal the folder name "other"')), p.join("\n"));
