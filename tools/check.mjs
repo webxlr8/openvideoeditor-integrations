@@ -155,6 +155,41 @@ async function defaultFetch(url) {
   return Buffer.from(await r.arrayBuffer());
 }
 
+/** Characters that could rewrite what a terminal or a text view shows: C0/C1 controls (escape sequences, carriage
+ * return, bell), and the marks that reorder text or break lines unseen. The app refuses a manifest holding one. */
+const HIDES_TEXT = /[\u0000-\u001f\u007f-\u009f\u200e\u200f\u061c\u2028\u2029\u202a-\u202e\u2066-\u2069]/u;
+
+/** A name that could pass for another, as the app judges it (design "Security review" 13): it changes under NFKC
+ * (full-width, mathematical, enclosed or letterlike forms), or it mixes Latin letters with letters of another script.
+ * A name wholly in one other script is allowed. */
+export function lookalike(s) {
+  if (typeof s !== "string") return false;
+  if (s.normalize("NFKC") !== s) return true;
+  // IPA, phonetic and small-capital letters pass for ASCII ones (ᴏ, ɪ) though they are Latin script.
+  if (/[\u0250-\u02af\u1d00-\u1dbf\u2c60-\u2c7f\ua720-\ua7ff\uab30-\uab6f]/u.test(s)) return true;
+  return /\p{Script=Latin}/u.test(s) && /(?!\p{Script=Latin})\p{L}/u.test(s);
+}
+
+/** The first field of `v` (as a JSON path) holding a character in HIDES_TEXT, or null. */
+export function hiddenTextField(v, at = "integration.json") {
+  if (typeof v === "string") return HIDES_TEXT.test(v) ? at : null;
+  if (Array.isArray(v)) {
+    for (let i = 0; i < v.length; i++) {
+      const f = hiddenTextField(v[i], `${at}[${i}]`);
+      if (f) return f;
+    }
+    return null;
+  }
+  if (v && typeof v === "object") {
+    for (const [k, x] of Object.entries(v)) {
+      if (HIDES_TEXT.test(k)) return `${at} (a key)`;
+      const f = hiddenTextField(x, `${at}.${k}`);
+      if (f) return f;
+    }
+  }
+  return null;
+}
+
 /**
  * The checks of one integration. `opts.fetchBytes(url)` downloads (tests pass their own); `opts.offline` skips them.
  * Returns problems as "integrations/<id>: …" strings.
@@ -173,6 +208,11 @@ export async function checkIntegration(i, opts = {}) {
     return p;
   }
   const m = i.manifest;
+  const hidden = hiddenTextField(m);
+  if (hidden) at(`${hidden} holds a control or text-direction character`);
+  for (const [what, text] of [["name", m.name], ["publisher.name", m.publisher?.name]]) {
+    if (lookalike(text)) at(`${what} mixes Latin letters with lookalike letters from another script`);
+  }
   const v = schemaValidator(root);
   if (!v(m)) for (const e of v.errors) at(`integration.json${e.instancePath || ""} ${e.message}`);
   if (m.id !== i.id) at(`the id "${m.id}" must equal the folder name "${i.id}"`);
