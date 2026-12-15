@@ -34,11 +34,12 @@ the manifest, how a tool server gets its results into the editor, secrets, testi
 | Field | What it is |
 | --- | --- |
 | `id` | Lowercase letters, digits and hyphens; the folder's name; unique in the registry. |
+| `name`, `publisher.name` | Shown as given. A name that mixes Latin letters with letters of another script (a Cyrillic `е` in `Example`), uses full-width, mathematical or small-capital letters, or contains the app's name (OpenVideoEditor) is refused; the app's name is kept for integrations its maintainers publish. |
 | `version` | `major.minor.patch`. Raise it with every change. |
 | `licence` | An OSI-approved licence by its SPDX identifier (`MIT`, `Apache-2.0`, …). The folder is published under it. |
 | `skills` | Paths of `SKILL.md` files in the folder. Each starts with `name:` and `description:` frontmatter. |
 | `server.node` | A Node.js MCP server: a package file (`.tgz`, as `npm pack` makes) at an exact version, on npm's registry or any HTTPS address such as a GitHub release, its SHA-512 `integrity`, and the file to run. |
-| `server.download` | Or a native executable per platform (`macos-arm64`, `windows-x64`): `url`, `sha256`, `bin`, and on macOS optionally `macosTeamId`. Reviewed downloads must be signed. |
+| `server.download` | Or a native executable per platform (`macos-arm64`, `windows-x64`): an HTTPS `url`, `sha256`, `bin`, and on macOS optionally `macosTeamId` (your team, which the signature must then carry). The app installs a download only when every program file in it is signed: on macOS with a **Developer ID Application** certificate (Apple Development certificates and ad hoc signatures are refused; notarize it too), on Windows with a valid Authenticode signature. |
 | `server.tools` | Every tool the server offers. The editor refuses calls to tools not listed. |
 | `server.asksAlways` | Tools that upload, publish or spend: the person is asked on every call. |
 | `permissions.network` | The hosts the server talks to. |
