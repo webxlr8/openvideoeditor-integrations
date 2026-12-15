@@ -159,6 +159,17 @@ async function defaultFetch(url) {
  * return, bell), and the marks that reorder text or break lines unseen. The app refuses a manifest holding one. */
 const HIDES_TEXT = /[\u0000-\u001f\u007f-\u009f\u200e\u200f\u061c\u2028\u2029\u202a-\u202e\u2066-\u2069]/u;
 
+/** Letters of scripts that pass for Latin ones (Greek, Cyrillic, Armenian, Cherokee) and full-width forms; the app
+ * refuses a name or publisher mixing them with Latin letters (design "Security review" 13), so the registry does too. */
+const LOOKALIKE = /[\u0370-\u03ff\u0400-\u052f\u0530-\u058f\u13a0-\u13ff]/u;
+const FULLWIDTH = /[\uff00-\uffef]/u;
+
+/** True when `s` mixes Latin letters with lookalike letters from another script, or uses full-width forms. */
+export function lookalike(s) {
+  if (typeof s !== "string") return false;
+  return FULLWIDTH.test(s) || (/[A-Za-z]/.test(s) && LOOKALIKE.test(s));
+}
+
 /** The first field of `v` (as a JSON path) holding a character in HIDES_TEXT, or null. */
 export function hiddenTextField(v, at = "integration.json") {
   if (typeof v === "string") return HIDES_TEXT.test(v) ? at : null;
@@ -199,6 +210,9 @@ export async function checkIntegration(i, opts = {}) {
   const m = i.manifest;
   const hidden = hiddenTextField(m);
   if (hidden) at(`${hidden} holds a control or text-direction character`);
+  for (const [what, text] of [["name", m.name], ["publisher.name", m.publisher?.name]]) {
+    if (lookalike(text)) at(`${what} mixes Latin letters with lookalike letters from another script`);
+  }
   const v = schemaValidator(root);
   if (!v(m)) for (const e of v.errors) at(`integration.json${e.instancePath || ""} ${e.message}`);
   if (m.id !== i.id) at(`the id "${m.id}" must equal the folder name "${i.id}"`);
