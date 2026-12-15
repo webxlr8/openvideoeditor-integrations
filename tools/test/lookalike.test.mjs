@@ -16,3 +16,7 @@ test("lookalike names are recognised", () => {
 test("the same vectors as the app's", () => {
   for (const s of ["\u{1D404}xample", "Ⓔxample", "Exաmple", "Exaꓟple"]) assert.equal(lookalike(s), true, s);
 });
+
+test("phonetic and small-capital letters are refused", () => {
+  for (const s of ["ᴏve Studio", "Vɪdeo", "ᴏᴠᴇ"]) assert.equal(lookalike(s), true, s);
+});
