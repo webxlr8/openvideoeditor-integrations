@@ -12,3 +12,7 @@ test("lookalike names are recognised", () => {
   assert.equal(lookalike("Café Müller"), false, "accented Latin is fine");
   assert.equal(lookalike(undefined), false);
 });
+
+test("the same vectors as the app's", () => {
+  for (const s of ["\u{1D404}xample", "Ⓔxample", "Exաmple", "Exaꓟple"]) assert.equal(lookalike(s), true, s);
+});
