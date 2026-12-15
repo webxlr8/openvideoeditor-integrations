@@ -165,6 +165,8 @@ const HIDES_TEXT = /[\u0000-\u001f\u007f-\u009f\u200e\u200f\u061c\u2028\u2029\u2
 export function lookalike(s) {
   if (typeof s !== "string") return false;
   if (s.normalize("NFKC") !== s) return true;
+  // IPA, phonetic and small-capital letters pass for ASCII ones (ᴏ, ɪ) though they are Latin script.
+  if (/[\u0250-\u02af\u1d00-\u1dbf\u2c60-\u2c7f\ua720-\ua7ff\uab30-\uab6f]/u.test(s)) return true;
   return /\p{Script=Latin}/u.test(s) && /(?!\p{Script=Latin})\p{L}/u.test(s);
 }
 
